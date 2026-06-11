@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>📡 Catálogo ETECSA | Conecta con tu mundo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f0f4fa 0%, #d9e0eb 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+      color: #1a2a3a;
+      padding: 1.5rem;
+    }
+
+    /* contenedor principal */
+    .catalogo {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* encabezado estilo ETECSA pero cool */
+    .hero {
+      background: linear-gradient(135deg, #003366, #0055a4);
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "📡📱💻";
+      font-size: 6rem;
+      position: absolute;
+      bottom: -20px;
+      right: -10px;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 i {
+      margin-right: 10px;
+    }
+    .hero p {
+      margin-top: 0.5rem;
+      opacity: 0.9;
+    }
+
+    /* grid de categorías (menú principal) */
+    .categorias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .cat-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.2rem 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,85,164,0.2);
+    }
+    .cat-card i {
+      font-size: 2.2rem;
+      color: #0055a4;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .cat-card span {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .cat-card:hover {
+      transform: translateY(-5px);
+      background: #eef3fc;
+      border-color: #0055a4;
+      box-shadow: 0 12px 20px rgba(0,85,164,0.2);
+    }
+    .cat-card.active {
+      background: #0055a4;
+      color: white;
+      border-color: #003d75;
+    }
+    .cat-card.active i {
+      color: white;
+    }
+
+    /* panel de contenido (detalle de categoría) */
+    .contenido-categoria {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,85,164,0.2);
+      transition: 0.2s;
+    }
+    .categoria-titulo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      border-left: 6px solid #0055a4;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+      color: #002b4f;
+    }
+
+    /* estilos para tablas, tarjetitas internas */
+    .planes-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 1rem;
+      overflow: hidden;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .planes-table th, .planes-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .planes-table th {
+      background: #eef2f7;
+      font-weight: 600;
+      color: #003366;
+    }
+    .badge {
+      background: #0055a4;
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .info-text {
+      background: #eef3fc;
+      padding: 1rem;
+      border-radius: 1rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      border-left: 3px solid #0055a4;
+    }
+    .grid-equipos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .equipo-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 0.8rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border: 1px solid #ddd;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: #3a5a78;
+      border-top: 1px solid #ccd7e6;
+    }
+    @media (max-width: 700px) {
+      body { padding: 0.8rem; }
+      .categorias-grid { gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="catalogo">
+  <div class="hero">
+    <h1><i>📡</i> Catálogo ETECSA</h1>
+    <p>Conectamos contigo • Servicios móviles, internet fijo, equipos y más</p>
+  </div>
+
+  <!-- panel de categorías dinámicas con JS -->
+  <div class="categorias-grid" id="categoriasContainer"></div>
+
+  <!-- zona de contenido detallado -->
+  <div id="detalleCategoria" class="contenido-categoria">
+    <!-- Aquí se renderiza la info según la categoría seleccionada -->
+  </div>
+
+  <footer>
+    <i>📱</i> Catálogo basado en información oficial de ETECSA (www.etecsa.cu) • 
+    Creado por <strong>Kevin@KevoSK8</strong> • Estilo cool y digital
+  </footer>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // CATÁLOGO DE PRODUCTOS Y SERVICIOS ETECSA (extraído del sitio oficial)
+  // --------------------------------------------------------------
+  const categoriasData = {
+    "moviles": {
+      nombre: "📱 Servicios Móviles",
+      icono: "📱",
+      contenido: `
+        <div class="categoria-titulo">📱 Servicios Móviles (Prepago)</div>
+        <p>Planes de datos, voz y SMS con vigencia de 35 días. Adquiérelos mediante *133#, Servicios en Línea o Transfermóvil.</p>
+        <table class="planes-table">
+          <thead><tr><th>Plan</th><th>Incluye</th><th>Precio (CUP)</th></tr></thead>
+          <tbody>
+            <tr><td>Plan TODUS</td><td>1 GB para acceso a nauta y plataforma toDus</td><td>25.00 CUP</td></tr>
+            <tr><td>Plan SMS 50</td><td>50 SMS nacionales</td><td>15.00 CUP</td></tr>
+            <tr><td>Plan Voz 50</td><td>50 minutos nacionales</td><td>45.00 CUP</td></tr>
+            <tr><td>Plan Datos 600 MB</td><td>600 MB navegación</td><td>56.00 CUP</td></tr>
+            <tr><td>Plan Datos 1.5 GB</td><td>1.5 GB</td><td>140.00 CUP</td></tr>
+            <tr><td>Plan Datos 7 GB</td><td>7 GB (7168 MB)</td><td>245.00 CUP</td></tr>
+          </tbody>
+        </table>
+        <div class="info-text">
+          <strong>✨ Plan Amigos:</strong> Tarifa especial de 5 CUP/min con tus 3 contactos frecuentes. Activación: *133# opción 4 (costo 25 CUP).<br>
+          <strong>📞 Consulta de saldo:</strong> *222#  •  Compra de planes: *133#
+        </div>
+      `
+    },
+    "nauta": {
+      nombre: "🏠 Nauta Hogar",
+      icono: "🏠",
+      contenido: `
+        <div class="categoria-titulo">🏠 Internet Residencial Nauta Hogar</div>
+        <p>Internet por ADSL para el hogar. Incluye acceso WiFi y uso simultáneo del teléfono fijo. Instalación: kit de módem (475 - 575 CUP) + activación 250 CUP.</p>
+        <table class="planes-table">
+          <thead><tr><th>Plan (CUP)</th><th>Horas mensuales</th><th>Velocidad</th></tr></thead>
+          <tbody>
+            <tr><td>250 CUP</td><td>30 horas</td><td>1 Mbps</td></tr>
+            <tr><td>300 CUP</td><td>40 horas</td><td>1 Mbps</td></tr>
+            <tr><td>500 CUP</td><td>60 horas</td><td>2 Mbps</td></tr>
+            <tr><td>875 CUP</td><td>60 horas</td><td>3 Mbps</td></tr>
+            <tr><td>1375 CUP</td><td>120 horas</td><td>4 Mbps</td></tr>
+          </tbody>
+        </table>
+        <div class="info-text">
+          🌐 <strong>Nauta Hogar Plus (USD):</strong> Sin límite de horas, pago mensual en USD. Disponible en zonas con cobertura avanzada.<br>
+          📌 <strong>Requisitos:</strong> Tener teléfono fijo activo y disponibilidad técnica en la zona. Solicitud en oficinas comerciales o Servicios en Línea.
+        </div>
+      `
+    },
+    "empresas": {
+      nombre: "🏢 Soluciones Empresariales",
+      icono: "🏢",
+      contenido: `
+        <div class="categoria-titulo">🏢 Soluciones para Empresas y Emprendedores</div>
+        <p>Planes diseñados para negocios, organismos y trabajadores por cuenta propia.</p>
+        <table class="planes-table">
+          <thead><tr><th>Plan para Empresas</th><th>Minutos + SMS</th><th>Cuota mensual (CUP)</th></tr></thead>
+          <tbody>
+            <tr><td>Básico (Voz+SMS)</td><td>170 MIN + 35 SMS</td><td>315.00 CUP</td></tr>
+            <tr><td>Eficaz</td><td>285 MIN + 45 SMS</td><td>490.00 CUP</td></tr>
+            <tr><td>Premium (VIP)</td><td>771 minutos</td><td>1330.00 CUP</td></tr>
+            <tr><td>Plan Datos 10.5 GB</td><td>10752 MB</td><td>315.00 CUP</td></tr>
+          </tbody>
+        </table>
+        <div class="info-text">
+          💼 <strong>Ofertas para TCP (Trabajadores por Cuenta Propia):</strong> Nauta Hogar empresarial con velocidades desde 2048/1024 kbps, 240 o 480 horas mensuales (2000 CUP / 3500 CUP).<br>
+          📡 <strong>VSAT:</strong> Conectividad satelital para zonas remotas y respaldo redundante.
+        </div>
+      `
+    },
+    "equipos": {
+      nombre: "📱 Equipos y Accesorios",
+      icono: "📱",
+      contenido: `
+        <div class="categoria-titulo">📱 Equipos y Accesorios (MLC / USD)</div>
+        <div class="grid-equipos">
+          <div class="equipo-card">📱 Samsung A226BR/DSN - 388.00 MLC</div>
+          <div class="equipo-card">⌚ Steren BT 200 - 45.00 USD</div>
+          <div class="equipo-card">📱 Alcatel 5029E - 200 MLC</div>
+          <div class="equipo-card">📱 TCL T766A - 200.14 MLC</div>
+          <div class="equipo-card">📱 Samsung SM-A515F - 335.10 MLC</div>
+          <div class="equipo-card">📱 LG K71 - 510 MLC</div>
+          <div class="equipo-card">📱 Mobo Cronos - 28 MLC</div>
+          <div class="equipo-card">📱 Galaxy Tab A 8.0 - 250 MLC</div>
+        </div>
+        <div class="info-text">
+          Disponibles en oficinas comerciales de ETECSA. Precios expresados en MLC o USD.
+        </div>
+      `
+    },
+    "servicioslinea": {
+      nombre: "💻 Servicios en Línea",
+      icono: "💻",
+      contenido: `
+        <div class="categoria-titulo">💻 Portal de Autogestión - Servicios en Línea</div>
+        <p>Plataforma digital para gestionar tus servicios sin moverte de casa. Accede desde <strong>www.tienda.etecsa.cu</strong> o la app oficial.</p>
+        <div class="info-text">
+          ✅ <strong>¿Qué puedes hacer?</strong><br>
+          • Recargar saldo móvil y cuenta Nauta.<br>
+          • Comprar planes, paquetes y bolsas de datos.<br>
+          • Gestionar Plan Amigos, resetear clave Transfermóvil.<br>
+          • Pagar factura de telefonía fija y Nauta Hogar.<br>
+          • Consultar PIN/PUK y estado de línea.<br>
+          • Crear cuentas de correo Nauta.
+        </div>
+        <p>📱 También disponible en <strong>Transfermóvil</strong> y marcando <strong>*133#</strong>.</p>
+      `
+    },
+    "eventos": {
+      nombre: "🎥 Eventos y Videoconferencias",
+      icono: "🎥",
+      contenido: `
+        <div class="categoria-titulo">🎥 Soluciones para Eventos y Videoconferencias</div>
+        <p>Servicios profesionales para reuniones virtuales, híbridas y transmisiones en vivo.</p>
+        <div class="info-text">
+          <strong>🎙️ Servicio Autogestionado:</strong> Administra tus propias videoconferencias, sin sala presencial. Permite hasta cientos de participantes.<br><br>
+          <strong>🏛️ Profesionales a Eventos:</strong> Planificación, producción, soporte técnico, transmisiones en vivo, integración con terceros y personalización de marca.<br><br>
+          <strong>🏢 Sala de Conferencia Asistida:</strong> Espacios en oficinas de ETECSA con interacción en tiempo real y herramientas colaborativas.
+        </div>
+      `
+    }
+  };
+
+  // Lista de categorías en orden para mostrar
+  const categoriasList = [
+    { id: "moviles", ...categoriasData.moviles },
+    { id: "nauta", ...categoriasData.nauta },
+    { id: "empresas", ...categoriasData.empresas },
+    { id: "equipos", ...categoriasData.equipos },
+    { id: "servicioslinea", ...categoriasData.servicioslinea },
+    { id: "eventos", ...categoriasData.eventos }
+  ];
+
+  let categoriaActiva = "moviles";  // por defecto
+
+  // Renderizar botones de categorías
+  function renderCategorias() {
+    const container = document.getElementById("categoriasContainer");
+    if (!container) return;
+    container.innerHTML = categoriasList.map(cat => `
+      <div class="cat-card ${categoriaActiva === cat.id ? 'active' : ''}" data-id="${cat.id}">
+        <i>${cat.icono}</i>
+        <span>${cat.nombre}</span>
+      </div>
+    `).join("");
+
+    // Agregar eventos a cada tarjeta
+    document.querySelectorAll(".cat-card").forEach(el => {
+      el.addEventListener("click", (e) => {
+        const id = el.getAttribute("data-id");
+        if (id) {
+          categoriaActiva = id;
+          renderCategorias();        // refrescar botones activos
+          renderDetalle();           // mostrar contenido
+        }
+      });
+    });
+  }
+
+  // Renderizar detalle de la categoría activa
+  function renderDetalle() {
+    const detalleDiv = document.getElementById("detalleCategoria");
+    if (!detalleDiv) return;
+    const data = categoriasData[categoriaActiva];
+    if (data) {
+      detalleDiv.innerHTML = data.contenido;
+    } else {
+      detalleDiv.innerHTML = `<div class="info-text">Selecciona una categoría para ver productos y servicios.</div>`;
+    }
+  }
+
+  // Inicializar todo
+  renderCategorias();
+  renderDetalle();
+</script>
+</body>
+</html>
